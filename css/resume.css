@@ -1,0 +1,53 @@
+.resume {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 30px;
+    font-family:'Times New Roman', Times, serif;
+    font-size: 16px;
+    line-height: 1.3;
+    color: #222;
+}
+
+.resume h1 {
+    font-family: inherit;
+    font-size: 30px;
+    text-align: center;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.resume h2 {
+    font-family: inherit;
+    font-size: 18px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #222;
+    padding-bottom: 4px;
+    margin-top: 24px;
+    margin-bottom: 12px;
+}
+
+.resume p {
+    margin: 4px 0;
+}
+
+.resume-contact {
+    text-align: center;
+    font-size: 14px
+}
+
+.resume-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.resume-entry {
+    margin-bottom: 15px;
+}
+
+.resume ul {
+    padding-left: 22px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}

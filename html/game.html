@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!--Navigation-->
+
+    <title>The Atelier</title>
+
+    <style>
+        /*CSS*/
+
+        body {
+            background-color: #f7f4ed;
+            color: #302b25;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            margin: 0;
+        }
+
+        .atelier-header {
+            text-align: center;
+            padding: 35px 20px;
+            border-bottom: 1px solid #d5ccbe;
+        }
+
+        .atelier-header h1 {
+            font-size: 56px;
+            font-weight: normal;
+            margin: 10px 0;
+        }
+
+        .atelier-header p {
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        .atelier-workspace {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 30px;
+        }
+
+        .gown-preview {
+            background-color: #eee9df;
+            border: 1px solid #d5ccbe;
+            min-height: 550px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .design-controls {
+            padding: 15px;
+        }
+
+        .category {
+            border-bottom: 1px solid #d5ccbe;
+            padding: 20px 0;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: normal;
+        }
+
+        h3 {
+            font-size: 13px;
+            font-weight: normal;
+            text-transform: uppercase;
+        }
+/*Buttons*/
+        button {
+            background-color: transparent;
+            border: 1px solid #b8ae9e;
+            color: #302b25;
+            font-family: inherit;
+            font-size: 14px;
+            padding: 10px 16px;
+            margin: 4px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background-color: #e5ddd0;
+        }
+
+        button.active {
+            background-color: #e5ddd0;
+            color: #ffffff;
+        }
+
+        .category button.active {
+            background-color: #302b25;
+            color: #ffffff;
+            border-color: #302b25;
+        }
+
+        .reset-button {
+            margin-top: 30px;
+            padding: 12px 24px;
+            background-color: #302b25;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .reset-button:hover {
+            background-color: #51483e;
+        }
+
+        #gown {
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+            display: block;
+            margin: 20px auto;
+        }
+    /*Navigation*/
+    /*Navigation*/
+.navigation {
+    background-color: #201F1D;
+    padding: 20px 40px;
+    text-align: right;
+}
+
+.navigation a {
+    color: #F6F2E9;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+}
+
+.navigation a:hover {
+    color: #B19A73;
+}
+
+    </style>
+
+
+</head>
+<body id="top">
+    
+    <!--Navigation-->
+    <div class="navigation">
+        <a href="index.html">Home</a>
+        <a href="scratch.html">Architects of Fashion</a>
+        <a href="resume.html">Resume</a>
+    </div>
+    <!--HTML-->
+ <header class="atelier-header">
+    <h1>The Atelier</h1>
+</header>
+
+<main class="atelier-workspace">
+
+    <div class="gown-preview">
+
+        <svg viewBox="0 0 300 400" id="gown">
+
+        <clipPath id="dress-clip">
+            <path id="clip-shape"/>
+        </clipPath>
+
+
+        <defs>
+            <linearGradient id="satin" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="black" stop-opacity="0.2"/>
+                <stop offset="35%" stop-color="white" stop-opacity="0.35"/>
+                <stop offset="65%" stop-color="black" stop-opacity="0.1"/>
+                <stop offset="85%" stop-color="white" stop-opacity="0.2"/>
+                <stop offset="100%" stop-color="black" stop-opacity="0.2"/>
+                
+            </linearGradient>
+
+            <radialGradient id="pearl-shading" cx="30%" cy="25%" r="80%">
+                <stop offset="0%" stop-color="white"/>
+                <stop offset="45%" stop-color="#fff8e9"/>
+                <stop offset="100%" stop-color="#aa9b86"/>
+            </radialGradient>
+
+            <pattern id="tulle" width="7" height="7"
+                patternUnits="userSpaceOnUse">
+            
+                <path d="M0 0 L7 7 M7 0 L0 7"
+                stroke="white"
+                stroke-width="0.5"
+                opacity="0.35"/>
+            
+            </pattern>
+
+            <pattern id="lace" width="24" height="24"
+                patternUnits="userSpaceOnUse">
+
+                <g fill="none" stroke="white" opacity="0.5">
+                    <ellipse cx="12" cy="7" rx="3" ry="5"/>
+                    <ellipse cx="12" cy="17" rx="3" ry="5"/>
+                    <ellipse cx="7" cy="12" rx="5" ry="3"/>
+                    <ellipse cx="17" cy="12" rx="5" ry="3"/>
+                    <circle cx="12" cy="12" r="2"/>
+                </g>
+            </pattern>
+
+                <g id="flower-shape">
+                        <ellipse cx="0" cy="-4.5" rx="3" ry="4.5"/>
+                        <ellipse cx="0" cy="-4.5" rx="3" ry="4.5" transform="rotate(72)"/>
+                        <ellipse cx="0" cy="-4.5" rx="3" ry="4.5" transform="rotate(144)"/>
+                        <ellipse cx="0" cy="-4.5" rx="3" ry="4.5" transform="rotate(216)"/>
+                        <ellipse cx="0" cy="-4.5" rx="3" ry="4.5" transform="rotate(288)"/>
+                        <circle r="2" fill="#c4a36a"/>
+                </g>
+
+        </defs>
+
+        <path id="back-skirt"
+            d="M132 145 Q105 208 40 350 Q150 387 260 350 Q195 208 168 145 Z"
+            fill="#b6a083"
+            stroke="#302b25"
+            stroke-width="1.5"
+            visibility="hidden">
+        </path>
+
+        <path id="back-texture"
+            d="M132 145 Q105 208 40 350 Q150 387 260 350 Q195 208 168 145 Z"
+            fill="url(#satin)"
+            stroke="none"
+            visibility="hidden">
+        </path>
+
+        <path id="straps"
+            d="M119 45 L123 83 M181 45 L177 83"
+            fill="none"
+            stroke="#99866a"
+            stroke-width="3.5"
+            visibility="hidden">
+        </path>
+
+
+        <path id="dress"
+            d="M115 70
+               Q132 88 150 70
+               Q168 88 185 70
+               L168 145
+               Q190 240 260 350
+               Q150 380 40 350
+               Q110 240 132 145
+               Z"
+               fill="#d8c7a9"
+               stroke="#302b25"
+               stroke-width="1.5">
+            </path>
+
+        <path id="fabric-texture"
+            fill="url(#satin)"
+            stroke="none">
+        </path>
+
+
+        <g id="pearls" visibility="hidden"
+                clip-path="url(#dress-clip)">
+        </g>
+
+        <g id="crystals" visibility="hidden"
+                clip-path="url(#dress-clip)">
+        </g>
+
+        <g id="florals" visibility="hidden"
+                clip-path="url(#dress-clip)">
+        </g>
+
+        </svg>
+        
+    </div>
+
+    <div class="design-controls">
+        <h2>Design Your Gown</h2>
+
+    <div class="category">
+            <h3>Silhouette</h3>
+
+            <button type="button" class="active default-option" onclick="changeSilhouette('ballgown'); selectButton(this)">Ball Gown</button>
+            <button type="button" onclick="changeSilhouette('slip'); selectButton(this)">Slip</button>
+            <button type="button" onclick="changeSilhouette('highlow'); selectButton(this)">High-Low</button>
+        </div>
+
+        <div class="category">
+            <h3>Material</h3>
+
+            <button type="button" class="active default-option" onClick="changeMaterial('satin'); selectButton(this)">Satin</button>
+            <button type="button" onClick="changeMaterial('tulle'); selectButton(this)">Tulle</button>
+            <button type="button" onClick="changeMaterial('lace'); selectButton(this)">Lace</button>
+        </div>
+
+        <div class="category">
+           <h3>Color</h3>
+
+            <button type="button" class="active default-option" onClick="changeColor('ivory'); selectButton(this)">Ivory</button>
+            <button type="button" onClick="changeColor('burgundy'); selectButton(this)">Burgundy</button>
+            <button type="button" onClick="changeColor('black'); selectButton(this)">Black</button>
+        </div>
+
+        <div class="category">
+            <h3>Embellishment</h3>
+
+            <button type="button" onClick="changeEmbellishment('pearls'); selectButton(this)">Pearls</button>
+            <button type="button" onClick="changeEmbellishment('crystals'); selectButton(this)">Crystals</button>
+            <button type="button" onClick="changeEmbellishment('florals'); selectButton(this)">Florals</button>
+            <button type="button" class="active default-option" onClick="changeEmbellishment('none'); selectButton(this)">None</button>
+        </div>
+            <button type="button" class="reset-button" onclick="resetDesign()">
+                Reset Design
+            </button>
+        </div>
+
+
+    <script>
+        //JavaScript
+    
+    function changeSilhouette(silhouette) {
+
+        const dress = document.getElementById("dress");
+        const straps = document.getElementById("straps");
+        const backSkirt = document.getElementById("back-skirt");
+        const backTexture = document.getElementById("back-texture");
+
+        straps.setAttribute("visibility", "hidden");
+        backSkirt.setAttribute("visibility", "hidden");
+        backTexture.setAttribute("visibility", "hidden");
+        
+        if (silhouette === "ballgown") {
+            dress.setAttribute("d", "M115 70 Q132 88 150 70 Q168 88 185 70 L168 145 Q190 240 260 350 Q150 380 40 350 Q110 240 132 145 Z");
+        }
+
+        else if (silhouette === "slip") {
+            dress.setAttribute("d", "M123 79 Q137 88 150 104 Q163 88 177 79 C179 110 165 132 169 150 C174 177 191 201 187 231 Q185 290 207 350 Q150 369 93 350 Q115 290 113 231 C109 201 126 177 131 150 C135 132 121 110 123 79 Z");
+
+            straps.setAttribute("visibility", "visible");
+        }
+
+        else if (silhouette === "highlow") {
+            dress.setAttribute("d", "M115 70 Q132 88 150 70 Q168 88 185 70 L168 145 Q195 226 260 350 C215 320 194 245 150 237 C106 245 85 320 40 350 Q105 226 132 145 Z");
+            backSkirt.setAttribute("visibility", "visible");
+            backTexture.setAttribute("visibility", "visible");
+        }
+
+        const texture = document.getElementById("fabric-texture");
+        texture.setAttribute("d", dress.getAttribute("d"));
+
+        const clipShape = document.getElementById("clip-shape");
+        clipShape.setAttribute("d", dress.getAttribute("d"));
+
+    }
+
+    function changeColor(color) {
+
+        const dress = document.getElementById("dress");
+        const straps = document.getElementById("straps");
+        const backSkirt = document.getElementById("back-skirt");
+
+        if (color === "ivory") {
+            dress.setAttribute("fill", "#e5dac3");
+            straps.setAttribute("stroke", "#e5dac3");
+            backSkirt.setAttribute("fill", "#b6a083");
+        }
+
+        else if (color === "burgundy") {
+            dress.setAttribute("fill", "#651e35");
+            straps.setAttribute("stroke", "#651e35");
+            backSkirt.setAttribute("fill", "#421323");
+        }
+
+        else if (color === "black") {
+            dress.setAttribute("fill", "#242424");
+            backSkirt.setAttribute("fill", "#111111");
+            straps.setAttribute("stroke", "#242424");
+        }
+    }
+
+    function changeMaterial(material) {
+
+        const texture = document.getElementById("fabric-texture");
+        const backTexture = document.getElementById("back-texture");
+
+        texture.setAttribute("fill", "url(#" + material + ")");
+        backTexture.setAttribute("fill", "url(#" + material + ")");
+    }
+
+    function changeEmbellishment(embellishment) {
+
+        document.getElementById("florals").style.display = "none";
+
+        const pearls = document.getElementById("pearls");
+        const crystals = document.getElementById("crystals");
+        const florals = document.getElementById("florals");
+
+        pearls.setAttribute("visibility", "hidden");
+        crystals.setAttribute("visibility", "hidden");
+        florals.setAttribute("visibility", "hidden");
+
+        if (embellishment !== "none") {
+            document.getElementById(embellishment)
+                .setAttribute("visibility", "visible");
+        }
+
+        if (embellishment === "florals") {
+            document.getElementById("florals").style.display = "block";
+        }
+    }
+
+    function createPearl(x, y) {
+
+        const pearl = document.createElementNS(
+            "http://www.w3.org/2000/svg", "circle"
+        );
+
+        pearl.setAttribute("cx", x);
+        pearl.setAttribute("cy", y);
+        pearl.setAttribute("r", "2.1");
+        pearl.setAttribute("fill", "url(#pearl-shading)");
+
+        document.getElementById("pearls").appendChild(pearl);
+    }
+
+    function generatePearls() {
+
+        const pearls = document.getElementById("pearls");
+
+        pearls.innerHTML = "";
+
+        //Neckline Pearls
+        for (let i = 0; i < 15; i++) {
+
+            let x = 118 + i * 4.57;
+            let y = 76 + Math.abs(Math.sin(i * Math.PI / 7)) * 8;
+
+            createPearl(x, y);
+
+        }
+
+        //Waistline Pearls
+        for (let i= 0; i < 8; i++) {
+
+            let x = 134 + i *4.57;
+            let y= 145 + Math.sin(i * Math.PI / 7) * 3;
+
+            createPearl(x, y);
+        }
+    }
+
+    function createCrystalStrand(pathData) {
+
+        const strand = document.createElementNS(
+            "http://www.w3.org/2000/svg", "path"
+        );
+
+        strand.setAttribute("d", pathData);
+        strand.setAttribute("fill", "none");
+        strand.setAttribute("stroke", "#d9dce2");
+        strand.setAttribute("stroke-width", "1.5");
+        strand.setAttribute("stroke-dasharray", "0.8 2.5");
+        strand.setAttribute("stroke-linecap", "round");
+
+        document.getElementById("crystals").appendChild(strand);
+    }
+
+    function generateCrystals() {
+
+        const crystals = document.getElementById("crystals");
+
+        crystals.innerHTML = "";
+
+        for (let i = -11; i <= 11; i++) {
+
+            let startX = 150 + i * 1.5;
+            let middleX = 150 + i * 4;
+            let endX = 150 + i * 11;
+
+            createCrystalStrand(
+                "M" + startX + " 145 Q" + middleX + " 190 " + endX + " 367"
+            );
+        }
+    //Sunburst detailing
+    for (let angle = 0; angle < 360; angle += 15) {
+
+        let radians = angle * Math.PI / 180;
+
+        let startX = 150 + Math.cos(radians) *4;
+        let startY = 118 + Math.sin(radians) *4;
+
+        let endX = 150 + Math.cos(radians) *24;
+        let endY = 118 + Math.sin(radians) *24;
+
+        createCrystalStrand(
+            "M" + startX + " " + startY +
+            " L" + endX + " " + endY
+        );
+    }
+
+    //Curved bust details
+    for (let i = 0; i < 4; i++) {
+
+        let y = 85 + i * 8;
+
+        createCrystalStrand (
+            "M150 " + (y +10) + " Q130 " + (y - 15) + " 115 " + y
+
+        );
+        createCrystalStrand (
+            "M150 " + (y +10) + " Q170 " + (y - 15) + " 185 " + y
+
+        );
+    }
+
+    //Beaded neckline
+    createCrystalStrand (
+        "M115 70 Q132 88 150 70 Q168 88 185 70"
+    );
+
+    createCrystalStrand(
+        "M130 150 Q150 160 170 150"
+    );
+
+    //Rhinestones
+    for (let i = 0; i < 2500; i++) {
+
+        let crystal = document.createElementNS(
+            "http://www.w3.org/2000/svg", "circle"
+        );
+
+        crystal.setAttribute("cx", 40 + Math.random() * 220);
+        crystal.setAttribute("cy", 70 + Math.random() * 300);
+        crystal.setAttribute("r", 0.3 + Math.random() * 0.7);
+        crystal.setAttribute("fill", "#d9dce2");
+        crystal.setAttribute("opacity", 0.3 + Math.random() * 0.7);
+
+        crystals.appendChild(crystal);
+    }
+}
+//Florals
+function generateFlorals () {
+    const florals = document.getElementById("florals");
+    florals.innerHTML = ""
+
+    const colors = ["#e8a0ae", "#fff4e8", "#e9b7c7", "#e9a18e", "#c8b6d6"];
+
+    for (let i = 0; i < 65; i++) {
+    const flower = document.createElementNS("http://www.w3.org/2000/svg", "use");
+
+
+    const x = 110 + Math.random() * 80;
+    const y = 70 + Math.pow(Math.random(), 2.5) * 85;
+    const size = 0.35 + Math.random() * 0.9;
+    const rotation = Math.random() * 360;
+
+    flower.setAttribute("href", "#flower-shape");
+    flower.setAttribute("fill", colors[Math.floor(Math.random() * colors.length)]);
+    flower.setAttribute("transform", `translate(${x} ${y}) rotate(${rotation}) scale(${size})`);
+
+    florals.appendChild(flower);
+    }
+
+    for (let i = 0; i < 145; i++) {
+    const flower = document.createElementNS("http://www.w3.org/2000/svg", "use");
+
+    const x = 35 + Math.random() * 230;
+    const y = 365 - Math.pow(Math.random(), 2.7) * 155;
+    const size = 0.35 + Math.random() * 0.9;
+    const rotation = Math.random() * 360;
+
+    flower.setAttribute("href", "#flower-shape");
+    flower.setAttribute("fill", colors[Math.floor(Math.random() * colors.length)]);
+    flower.setAttribute("transform", `translate(${x} ${y}) rotate(${rotation}) scale(${size})`);
+
+    florals.appendChild(flower);
+    }
+
+}
+
+//Buttons
+function selectButton(button) {
+
+    const category = button.parentElement;
+
+    const buttons = category.querySelectorAll("button");
+
+    buttons.forEach(function(item) {
+        item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+}
+
+function resetDesign() {
+    console.log ("Reset button clicked");
+
+    changeSilhouette("ballgown");
+    changeMaterial("satin");
+    changeColor("ivory");
+    changeEmbellishment("none");
+    const defaults = document.querySelectorAll(".default-option");
+
+    defaults.forEach(function(button) {
+        selectButton(button);
+    });
+}
+
+    changeSilhouette("ballgown");
+    generatePearls();
+    generateCrystals();
+    generateFlorals();
+
+    </script>
+
+
+</main>   
+</body>
+</html>
